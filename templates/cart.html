@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Shopping Cart</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f6f9; display: flex; min-height: 100vh; }
+        
+    
+        .sidebar { width: 260px; background-color: #1e2229; color: #ecf0f1; padding: 30px 20px; display: flex; flex-direction: column; gap: 20px; position: fixed; height: 100vh; }
+        .sidebar h2 { font-size: 22px; color: #3498db; border-bottom: 2px solid #2c3e50; padding-bottom: 15px; margin-bottom: 10px; }
+        .sidebar-menu{ list-style: none; display: flex; flex-direction: column; gap: 15px; }
+        .sidebar-menu li a { color: #bdc3c7; text-decoration: none; font-size: 16px; display: block; padding: 8px 12px; border-radius: 4px; }
+        .sidebar-menu li a.active { background-color: #2c3e50; color: white; }
+        .sidebar-footer { margin-top: auto; font-size: 12px; color: #7f8c8d; border-top: 1px solid #2c3e50; padding-top: 15px; }
+
+        .main-content { margin-left: 260px; flex: 1; padding: 40px; display: flex; flex-direction: column; align-items: center; }
+        h1 { color: #2c3e50; margin-bottom: 30px; font-size: 28px; width: 100%; max-width: 600px; text-align: left; }
+        
+
+        .invoice-box { background: white; width: 100%; max-width: 600px; padding: 30px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; margin-bottom: 25px; }
+        .item-row { display: flex; justify-content: space-between; padding: 15px 0; border-bottom: 1px solid #edf2f7; font-size: 16px; color: #4a5568; }
+        .total-row { display: flex; justify-content: space-between; font-weight: bold; font-size: 22px; padding-top: 20px; color: #2ecc71; }
+        
+        
+        .action-container { display: flex; gap: 15px; width: 100%; max-width: 600px; margin-bottom: 20px; }
+        .btn-control { flex: 1; padding: 12px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 15px; text-align: center; text-decoration: none; transition: 0.2s; }
+        .btn-clear { background-color: #e74c3c; color: white; }
+        .btn-clear:hover { background-color: #c0392b; }
+        .btn-checkout { background-color: #2ecc71; color: white; }
+        .btn-checkout:hover { background-color: #27ae60; }
+        
+        .btn-back { color: #3498db; text-decoration: none; font-weight: bold; font-size: 16px; margin-top: 10px; display: inline-block; }
+        .success-alert { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; padding: 15px; border-radius: 6px; width: 100%; max-width: 600px; margin-bottom: 20px; text-align: center; font-weight: 600; }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>Tech Store</h2>
+        <ul style="list-style: none; display: flex; flex-direction: column; gap: 15px;">
+            <li><a href="/" style="color: #bdc3c7; text-decoration: none; font-size: 16px; display: block; padding: 8px 12px;">🏠 Dashboard Marketplace</a></li>
+            <li><a href="/cart" class="active" style="background-color: #2c3e50; color: white; text-decoration: none; font-size: 16px; display: block; padding: 8px 12px; border-radius: 4px;">🛒 View Shopping Cart</a></li>
+        </ul>
+        <div class="sidebar-footer">
+            
+        </div>
+    </div>
+
+    <div class="main-content">
+        <h1>Your Digital Invoice Receipt</h1>
+
+        {% if order_success %}
+        <div class="success-alert">
+            🎉 Order Processed Successfully! Your digital checkout has been completed.
+        </div>
+        {% endif %}
+
+        <div class="invoice-box">
+            {% if items_in_cart %}
+                {% for item in items_in_cart %}
+                <div class="item-row">
+                    <span>{{ item.name }} <strong>(x{{ item.quantity }})</strong></span>
+                    <span>LKR {{ item.total_item_price }}</span>
+                </div>
+                {% endfor %}
+
+                <div class="total-row">
+                    <span>Grand Total:</span>
+                    <span>LKR {{ grand_total }}</span>
+                </div>
+            {% else %}
+                <p style="text-align: center; color: #718096; padding: 20px 0;">Your shopping cart is currently empty!</p>
+            {% endif %}
+        </div>
+
+        {% if items_in_cart %}
+        <div class="action-container">
+            <form action="/clear_cart" method="POST" style="flex: 1;">
+                <button type="submit" class="btn-control btn-clear">🗑️ Clear Cart</button>
+            </form>
+            <form action="/checkout" method="POST" style="flex: 1;">
+                <button type="submit" class="btn-control btn-checkout">✅ Process Checkout</button>
+            </form>
+        </div>
+        {% endif %}
+
+        <a href="/" class="btn-back">⬅ Return to Marketplace</a>
+    </div>
+
+</body>
+</html>
